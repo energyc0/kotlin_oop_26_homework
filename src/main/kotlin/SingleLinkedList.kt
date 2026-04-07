@@ -2,45 +2,103 @@ package org.example
 
 class SingleLinkedList : CustomList {
 
-    // don't use any java/kotlin internal datastructures like lists))
-    // write from scratch))
+    class Node (var value: Int, var next: Node? = null) {}
 
+    var root: Node? = null
+    var node_insert: Node? = null
 
     override val size: Int
-        get() = TODO("Implement this")
+        get() {
+            var sz = 0
+            var cur = root
+            while (cur != null) {
+                cur = cur.next
+                sz++
+            }
+            return sz
+        }
 
     override fun add(element: Int) {
-        TODO("Implement this")
+        val newNode = Node(element, null)
+        node_insert?.let{
+            it.next = newNode
+        } ?: run {
+            root = newNode
+        }
+        node_insert = newNode
     }
 
     override operator fun set(index: Int, value: Int) {
-        TODO("Implement this")
+        var cur = root
+        for (i in 0 until index) {
+            cur = cur?.next ?: throw IndexOutOfBoundsException()
+        }
+        cur?.value = value ?: throw IndexOutOfBoundsException()
     }
 
     override fun addFirst(element: Int) {
-        TODO("Implement this")
+        root = Node(element, root)
     }
 
     override operator fun get(index: Int): Int {
-        TODO("Implement this")
+        var cur = root
+        for (i in 0 until index) {
+            cur = cur?.next ?: throw IndexOutOfBoundsException()
+        }
+        return cur?.value ?: throw IndexOutOfBoundsException()
     }
 
     override fun indexOf(element: Int): Int {
-        TODO("Implement this")
+        var cur = root
+        var idx = 0
+        while (cur != null) {
+            if (cur.value == element) {
+                return idx
+            }
+            idx++
+            cur = cur.next
+        }
+        return -1
     }
 
     override fun remove(element: Int): Boolean {
-        TODO("Implement this")
+        var cur: Node = root ?: return false
+
+        if (cur.value == element) {
+            root = cur.next
+            return true
+        }
+
+        while (true) {
+            if (cur.next == null)
+                    return false
+            if (cur.next?.value == element)
+                break
+            cur = cur.next ?: return false
+        }
+
+        if (cur.next == null)
+            return false
+        else
+            cur.next = cur.next?.next
+
+        return true
     }
 
     override fun iterator(): Iterator<Int> {
         return object : Iterator<Int> {
+
+            var cur = root
+
             override fun hasNext(): Boolean {
-                TODO("Implement this")
+                return cur != null
             }
 
             override fun next(): Int {
-                TODO("Implement this")
+                var ret = cur?.value ?: throw NoSuchElementException("No such element in the list.")
+
+                cur = cur?.next
+                return ret
             }
         }
     }
